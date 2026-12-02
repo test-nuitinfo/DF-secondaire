@@ -16,7 +16,7 @@ function serviceWorkerPlugin() {
     readdirSync(dir).flatMap((name) => {
       const full = join(dir, name);
       if (statSync(full).isDirectory()) return listPublic(full);
-      if (name.startsWith('.') || name.endsWith('.md')) return [];
+      if (name.startsWith('.') || name.startsWith('_') || name.endsWith('.md')) return [];
       return [relative(publicDir, full).split('\\').join('/')];
     });
 
