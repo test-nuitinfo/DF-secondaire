@@ -1,0 +1,70 @@
+/* =====================================================================
+   tokens.css — DESIGN TOKENS TEMPORAIRES
+   ---------------------------------------------------------------------
+   ⚠️ Palette provisoire en attendant la charte de Fatu.
+   Pour intégrer la charte officielle : remplacer UNIQUEMENT les valeurs
+   des variables --brand-* / --font-* / --radius-* ci-dessous.
+   Aucun composant n'utilise de couleur en dur : tout passe par ces tokens.
+   ===================================================================== */
+:root {
+  /* --- Couleurs de marque (TEMPORAIRES) --- */
+  --brand-primary: #0b3a6f;        /* bleu marine « Manche » */
+  --brand-primary-strong: #072a52;
+  --brand-secondary: #1e88e5;      /* bleu ciel */
+  --brand-accent: #ffc107;         /* jaune signalétique tunnel */
+  --brand-accent-strong: #ffa000;
+  --brand-sea: #4fc3f7;
+  --brand-deep: #0a1628;
+
+  /* --- Couleurs sémantiques --- */
+  --color-success: #2e7d32;
+  --color-warning: #ed6c02;
+  --color-danger: #c62828;
+  --color-info: #0277bd;
+
+  /* --- Neutres --- */
+  --gray-0: #ffffff;
+  --gray-50: #f5f7fa;
+  --gray-100: #e9eef5;
+  --gray-200: #d5dde8;
+  --gray-400: #8a99ad;
+  --gray-600: #4b5b70;
+  --gray-800: #1f2b3a;
+  --gray-900: #0f1722;
+
+  /* --- Typographie (polices système : aucune police distante) --- */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.6rem;
+  --fs-2xl: clamp(1.9rem, 4vw + 0.5rem, 3.2rem);
+
+  /* --- Espacements / formes --- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-8: 3rem;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.12);
+  --shadow-md: 0 6px 20px rgb(0 0 0 / 0.12);
+  --shadow-lg: 0 16px 40px rgb(0 0 0 / 0.22);
+
+  /* --- Mouvement --- */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur-med: 300ms;
+  --dur-slow: 600ms;
+
+  --header-h: 64px;
+  --content-max: 1120px;
+}

@@ -1,0 +1,24 @@
+.hero { position: relative; background: var(--hero-bg); color: #fff; overflow: hidden; padding-block: clamp(2.5rem, 7vw, 5rem) clamp(3.5rem, 8vw, 6rem); }
+.hero__inner { display: grid; gap: var(--space-6); grid-template-columns: minmax(0, 1fr); align-items: center; }
+@media (min-width: 900px) { .hero__inner { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
+.hero__kicker { display: inline-block; padding: 4px 12px; border-radius: var(--radius-pill); background: rgb(255 255 255 / .14); font-size: var(--fs-sm); font-weight: 700; letter-spacing: .02em; }
+.hero__title { font-size: var(--fs-2xl); font-weight: 850; letter-spacing: -0.02em; margin-block: var(--space-3); }
+.hero__subtitle { font-size: var(--fs-lg); opacity: .92; max-width: 56ch; margin-bottom: var(--space-5); }
+.hero__visual { background: var(--bg-elevated); color: var(--fg); border-radius: var(--radius-lg); padding: var(--space-3); box-shadow: var(--shadow-lg); animation: float 6s ease-in-out infinite; }
+.hero__waves {
+  position: absolute; left: 0; right: 0; bottom: -1px; height: 48px;
+  background: radial-gradient(40px 24px at 40px 100%, var(--bg) 98%, transparent) 0 0 / 80px 48px repeat-x;
+  animation: wave 12s linear infinite;
+}
+.stats-band { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); margin-bottom: var(--space-6); }
+.stats-band__item { display: flex; flex-direction: column; padding: var(--space-4); border-radius: var(--radius-md); background: var(--bg-elevated); border: 1px solid var(--border); }
+.stats-band__value { font-size: var(--fs-xl); font-weight: 850; color: var(--primary); }
+.stats-band__value small { font-size: var(--fs-sm); color: var(--fg-muted); }
+.stats-band__label { color: var(--fg-muted); font-size: var(--fs-sm); }
+.section-title { font-size: var(--fs-xl); margin-bottom: var(--space-4); }
+.feature h3 { margin-top: var(--space-3); font-size: var(--fs-lg); }
+.feature p { margin: 0; }
+.feature__icon { display: inline-flex; width: 48px; height: 48px; padding: 11px; border-radius: 14px; background: color-mix(in srgb, var(--accent) 28%, transparent); color: var(--fg); }
+.install-card { margin-top: var(--space-6); display: flex; gap: var(--space-4); align-items: center; flex-wrap: wrap; }
+.install-card p { margin: 0; flex: 1; min-width: 200px; }
+.install-card > .icon { color: var(--primary); }
