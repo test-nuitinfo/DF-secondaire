@@ -16,9 +16,29 @@ const PRECACHE = `manche-precache-${VERSION}`;
 const RUNTIME = 'manche-runtime';
 const PRECACHE_URLS = self.__PRECACHE_MANIFEST__;
 
+/**
+ * Certains hébergeurs (Cloudflare Pages, Netlify…) redirigent /index.html → /.
+ * Une réponse « redirigée » ne peut pas servir une navigation : on en recrée
+ * une copie propre avant de la mettre en cache.
+ */
+async function cleanResponse(res) {
+  if (!res.redirected) return res;
+  const body = await res.blob();
+  return new Response(body, { status: res.status, statusText: res.statusText, headers: res.headers });
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(PRECACHE).then((cache) => cache.addAll(PRECACHE_URLS.map((u) => new Request(u, { cache: 'reload' })))),
+    (async () => {
+      const cache = await caches.open(PRECACHE);
+      await Promise.all(
+        PRECACHE_URLS.map(async (u) => {
+          const res = await fetch(new Request(u, { cache: 'reload' }));
+          if (!res.ok) throw new Error(`[sw] précache impossible : ${u} (${res.status})`);
+          await cache.put(u, await cleanResponse(res));
+        }),
+      );
+    })(),
   );
 });
 
@@ -54,7 +74,8 @@ self.addEventListener('fetch', (event) => {
           return res;
         } catch {
           const cache = await caches.open(PRECACHE);
-          return (await cache.match('index.html', { ignoreVary: true })) || (await cache.match('./', { ignoreVary: true })) || Response.error();
+          const page = (await cache.match('./', { ignoreVary: true })) || (await cache.match('index.html', { ignoreVary: true }));
+          return page ? cleanResponse(page) : Response.error();
         }
       })(),
     );
