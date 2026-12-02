@@ -1,0 +1,68 @@
+.model-slot { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: inherit; }
+.model-viewer, .model-viewer canvas { width: 100%; height: 100%; display: block; }
+
+/* ---------- Vue fenêtre de navette (CSS provisoire) ---------- */
+.shuttle-window {
+  --scroll-dur: 1s;
+  position: relative; width: 100%; height: 100%; min-height: 180px; overflow: hidden;
+  background: #87ceeb; border-radius: inherit; isolation: isolate;
+}
+.sw-layer { position: absolute; inset: 0; transition: opacity var(--dur-slow) ease; }
+.sw-sky { background: linear-gradient(180deg, #7ec8f2 0%, #cdeeff 65%, #e9f7ff 100%); }
+.sw-hills {
+  top: 45%; height: 40%; width: 200%;
+  background:
+    radial-gradient(120px 60px at 80px 100%, #5c9e4f 98%, transparent) 0 0 / 260px 100% repeat-x,
+    radial-gradient(180px 80px at 120px 100%, #77b462 98%, transparent) 60px 0 / 360px 100% repeat-x;
+  animation: lights calc(var(--scroll-dur) * 6) linear infinite;
+}
+.sw-tunnel-wall { opacity: 0; background: radial-gradient(ellipse at 50% 55%, #2a3442 0%, #0d1117 70%); }
+.sw-lights {
+  opacity: 0; top: 30%; height: 10px; width: 200%;
+  background: repeating-linear-gradient(90deg, #ffe082 0 36px, transparent 36px 160px);
+  filter: drop-shadow(0 0 10px #ffd54f);
+  animation: lights var(--scroll-dur) linear infinite;
+}
+.sw-rails {
+  top: auto; bottom: 0; height: 18%;
+  background: repeating-linear-gradient(90deg, #5d4037 0 10px, #8d6e63 10px 40px), #6d4c41;
+  background-size: 120px 100%;
+  animation: rails calc(var(--scroll-dur) / 2) linear infinite;
+  opacity: 0.85;
+}
+.shuttle-window.is-tunnel .sw-sky, .shuttle-window.is-tunnel .sw-hills { opacity: 0; }
+.shuttle-window.is-tunnel .sw-tunnel-wall, .shuttle-window.is-tunnel .sw-lights { opacity: 1; }
+.shuttle-window.is-tunnel .sw-rails { opacity: 0.35; }
+.shuttle-window.is-stopped .sw-layer { animation-play-state: paused; }
+.shuttle-window.is-turbulent .sw-frame { animation: shake 0.35s linear infinite; }
+.sw-frame {
+  position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 14px;
+  border: 14px solid #cfd8dc; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 40px rgb(0 0 0 / 0.35);
+}
+[data-theme="dark"] .sw-frame { border-color: #37474f; }
+.sw-pane { border-radius: 18px; box-shadow: 0 0 0 14px #cfd8dc; background: linear-gradient(120deg, rgb(255 255 255 / 0.18), transparent 40%); }
+[data-theme="dark"] .sw-pane { box-shadow: 0 0 0 14px #37474f; }
+.sw-badge {
+  position: absolute; right: 22px; bottom: 22px; z-index: 2;
+  font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 999px; background: rgb(0 0 0 / 0.45); color: #fff;
+}
+
+/* ---------- Coupe du tunnel (SVG provisoire) ---------- */
+.cross-section {
+  --cs-sky: color-mix(in srgb, var(--brand-sea) 22%, var(--bg-elevated));
+  --cs-ground: color-mix(in srgb, #bcaaa4 45%, var(--bg-elevated));
+  --cs-ground-dot: color-mix(in srgb, #8d6e63 40%, transparent);
+  width: 100%; height: auto; display: block;
+}
+[data-theme="dark"] .cross-section { --cs-sky: #0d1622; --cs-ground: #2b2522; --cs-ground-dot: #3e3430; }
+.cs-waves { fill: none; stroke: #fff; stroke-width: 2; opacity: .6; }
+.cs-tunnel { fill: none; stroke: var(--fg-muted); stroke-width: 8; stroke-linecap: round; opacity: .45; }
+.cs-tunnel-done { fill: none; stroke: var(--accent); stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset .3s linear; }
+.cs-border { stroke: var(--color-danger); stroke-width: 2; stroke-dasharray: 6 6; }
+.cs-label { font: 700 16px var(--font-sans); fill: var(--fg); }
+.cs-label--city { font-size: 18px; }
+.cs-train rect { fill: #fff; stroke: var(--primary); stroke-width: 3; }
+.cs-train-halo { fill: var(--accent); opacity: .35; animation: pulse 1.6s ease-in-out infinite; }
+.cross-section.is-turbulent .cs-train { animation: shake .3s linear infinite; }

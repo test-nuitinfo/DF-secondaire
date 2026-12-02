@@ -1,0 +1,49 @@
+/* =====================================================================
+   themes.css — thèmes clair / sombre (sombre = passage dans le tunnel)
+   Les composants consomment uniquement les variables --bg, --fg, etc.
+   ===================================================================== */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: var(--gray-50);
+  --bg-elevated: var(--gray-0);
+  --bg-muted: var(--gray-100);
+  --fg: var(--gray-900);
+  --fg-muted: var(--gray-600);
+  --border: var(--gray-200);
+  --primary: var(--brand-primary);
+  --primary-fg: #ffffff;
+  --accent: var(--brand-accent);
+  --accent-fg: #1a1200;
+  --link: var(--brand-secondary);
+  --focus: var(--brand-secondary);
+  --hero-bg: linear-gradient(160deg, #0b3a6f 0%, #1565c0 55%, #4fc3f7 100%);
+  --scene-sky: linear-gradient(180deg, #8fd3ff 0%, #d7f0ff 70%);
+  --overlay: rgb(15 23 34 / 0.55);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a1018;
+  --bg-elevated: #121b27;
+  --bg-muted: #1a2635;
+  --fg: #e8eef6;
+  --fg-muted: #9fb0c4;
+  --border: #273548;
+  --primary: #4f9df0;
+  --primary-fg: #04101f;
+  --accent: var(--brand-accent);
+  --accent-fg: #1a1200;
+  --link: #7cc0ff;
+  --focus: var(--brand-accent);
+  --hero-bg: linear-gradient(160deg, #050b14 0%, #0b2340 60%, #0f3b66 100%);
+  --scene-sky: linear-gradient(180deg, #05080d 0%, #10161f 100%);
+  --overlay: rgb(0 0 0 / 0.7);
+}
+
+/* Transition douce lors de l'entrée / sortie du tunnel */
+html.theme-transition,
+html.theme-transition * {
+  transition: background-color var(--dur-slow) ease, color var(--dur-slow) ease,
+    border-color var(--dur-slow) ease !important;
+}
