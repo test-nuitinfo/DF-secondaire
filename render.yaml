@@ -1,0 +1,37 @@
+# Déploiement Render (Blueprint) : backend Spring Boot + base PostgreSQL.
+# Render > New > Blueprint > choisir le dépôt DF-secondaire : tout est créé à partir de ce fichier.
+# Seule CORS_ORIGINS est demandée à la création (URL du front, plusieurs séparées par des virgules).
+
+services:
+  - type: web
+    name: manche-backend
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: DB_HOST
+        fromDatabase: { name: manche-db, property: host }
+      - key: DB_PORT
+        fromDatabase: { name: manche-db, property: port }
+      - key: DB_NAME
+        fromDatabase: { name: manche-db, property: database }
+      - key: DB_USER
+        fromDatabase: { name: manche-db, property: user }
+      - key: DB_PASSWORD
+        fromDatabase: { name: manche-db, property: password }
+      - key: CORS_ORIGINS
+        sync: false
+      # L'offre gratuite n'a que 512 Mo de mémoire
+      - key: JAVA_TOOL_OPTIONS
+        value: -XX:MaxRAMPercentage=75 -XX:+UseSerialGC
+
+databases:
+  - name: manche-db
+    plan: free
+    region: frankfurt
+    databaseName: manche
+    user: manche
