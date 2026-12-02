@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: manche
+      POSTGRES_USER: ${DB_USER:-manche}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-manche}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-manche} -d manche"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/manche
+      DB_USER: ${DB_USER:-manche}
+      DB_PASSWORD: ${DB_PASSWORD:-manche}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173}
+      PORT: 8080
+    ports:
+      - "${PORT:-8080}:8080"
+
+volumes:
+  pgdata:
