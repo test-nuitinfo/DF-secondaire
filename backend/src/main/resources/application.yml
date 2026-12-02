@@ -6,7 +6,8 @@ spring:
   application:
     name: manche
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/manche}
+    # DB_URL complète, sinon assemblée depuis DB_HOST / DB_PORT / DB_NAME (cas de Render)
+    url: ${DB_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:manche}}
     username: ${DB_USER:manche}
     password: ${DB_PASSWORD:manche}
   jpa:

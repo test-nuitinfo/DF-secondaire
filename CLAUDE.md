@@ -113,6 +113,8 @@ Ne crée pas de nouveau dossier de premier niveau. Un nouveau fichier va dans le
 - Table `processed_request` créée par `V1__init.sql`.
 - `CorsConfig` : origines lues dans `app.cors.allowed-origins` ; expose l'en-tête `Idempotency-Replayed`.
 - `spring.jpa.hibernate.ddl-auto: none` : le schéma est géré **uniquement** par Flyway.
+- Défi Traversée (`V2__traversee.sql`) : `GET /api/journey/info`, `GET /api/quiz/questions` (fichiers `journey/info.json` et `quiz/questions.json` des ressources), `POST /api/quiz/scores`, `POST /api/journey/events`, `POST /api/family/pauses`. Erreurs au format `{"error","message"}` (`ApiExceptionHandler`).
+- Déploiement Render : `render.yaml` à la racine (backend Docker + PostgreSQL). Sans `DB_URL`, l'URL est assemblée depuis `DB_HOST`, `DB_PORT`, `DB_NAME`.
 
 ## 7. Tâches backend restantes (Sidi Ahmed)
 
